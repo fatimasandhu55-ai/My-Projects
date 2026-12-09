@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima Sandhu | Client Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f1f5f9;color:#1e293b}
+header{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
+header p{opacity:.8;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;padding:25px 8%}
+.stat{background:#fff;padding:20px;border-radius:14px;box-shadow:0 5px 15px rgba(0,0,0,.06)}
+.stat h3{font-size:14px;color:#64748b}
+.stat b{font-size:28px;color:#6d28d9}
+.container{padding:0 8% 40px;display:grid;grid-template-columns:1fr 1.6fr;gap:20px}
+.card{background:#fff;padding:22px;border-radius:14px;box-shadow:0 5px 15px rgba(0,0,0,.06)}
+.card h2{font-size:18px;margin-bottom:15px;color:#6d28d9}
+input,select{width:100%;padding:11px;margin-bottom:12px;border:1px solid #e2e8f0;border-radius:10px;outline:none}
+input:focus{border-color:#6d28d9}
+button{width:100%;padding:12px;background:#f97316;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px;background:#f8fafc;color:#64748b}
+td{padding:12px 10px;border-bottom:1px solid #f1f5f9}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.pending{background:#fef3c7;color:#92400e}
+.done{background:#dcfce7;color:#166534}
+.progress{background:#dbeafe;color:#1e40af}
+.del{background:#fee2e2;color:#991b1b;padding:5px 10px;border-radius:8px;cursor:pointer;border:none;width:auto}
+@media(max-width:800px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div><h2>Fatima Sandhu</h2><p>Freelance Client Dashboard • Gujranwala</p></div>
+<div><b>Portfolio Project</b></div>
+</header>
+
+<div class="stats">
+<div class="stat"><h3>Total Clients</h3><b id="totalClients">0</b></div>
+<div class="stat"><h3>Total Earning</h3><b id="totalEarning">Rs 0</b></div>
+<div class="stat"><h3>Completed</h3><b id="totalDone">0</b></div>
+</div>
+
+<div class="container">
+<div class="card">
+<h2>+ Add New Client</h2>
+<input id="cName" placeholder="Client Name - e.g. Ahmed Khan">
+<input id="cProject" placeholder="Project - e.g. Portfolio Website">
+<input id="cPrice" type="number" placeholder="Price in Rs - e.g. 15000">
+<select id="cStatus">
+<option value="Pending">Pending</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+<button onclick="addClient()">Add Client →</button>
+</div>
+
+<div class="card">
+<h2>My Clients</h2>
+<table>
+<thead><tr><th>Client</th><th>Project</th><th>Price</th><th>Status</th><th></th></tr></thead>
+<tbody id="clientList"></tbody>
+</table>
+<p id="emptyMsg" style="text-align:center;padding:20px;color:#94a3b8">Abhi koi client nahi hai. Upar se add karo.</p>
+</div>
+</div>
+
+<script>
+let clients = [
+{name:"GreenField Support", project:"Website Design", price:20000, status:"Completed"},
+{name:"Sandhu Academy", project:"Academy Portal", price:25000, status:"In Progress"},
+];
+
+function render(){
+  let list = document.getElementById("clientList");
+  list.innerHTML = "";
+  let earning=0, done=0;
+  clients.forEach((c,i)=>{
+    if(c.status==="Completed"){ earning+=c.price; done++; }
+    let cls = c.status==="Completed" ? "done" : c.status==="Pending" ? "pending" : "progress";
+    list.innerHTML += `<tr><td><b>${c.name}</b></td><td>${c.project}</td><td>Rs ${c.price}</td><td><span class="badge ${cls}">${c.status}</span></td><td><button class="del" onclick="deleteClient(${i})">Delete</button></td></tr>`;
+  });
+  document.getElementById("totalClients").innerText = clients.length;
+  document.getElementById("totalEarning").innerText = "Rs " + earning;
+  document.getElementById("totalDone").innerText = done;
+  document.getElementById("emptyMsg").style.display = clients.length ? "none" : "block";
+}
+function addClient(){
+  let n=document.getElementById("cName").value;
+  let p=document.getElementById("cProject").value;
+  let pr=document.getElementById("cPrice").value;
+  let s=document.getElementById("cStatus").value;
+  if(!n || !p || !pr){ alert("Sab fields bharo!"); return; }
+  clients.push({name:n, project:p, price:Number(pr), status:s});
+  document.getElementById("cName").value=""; document.getElementById("cProject").value=""; document.getElementById("cPrice").value="";
+  render();
+}
+function deleteClient(i){ clients.splice(i,1); render(); }
+render();
+</script>
+</body>
+</html>
