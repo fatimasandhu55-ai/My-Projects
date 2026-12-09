@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Calculator | Fatima Sandhu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f1f5f9;color:#1e293b;padding:30px 8%}
+header{text-align:center;margin-bottom:25px}
+header h1{color:#6d28d9;font-size:32px}
+header p{color:#64748b;font-size:14px;margin-top:5px}
+.container{max-width:950px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.calculator{background:#111827;padding:22px;border-radius:22px;box-shadow:0 15px 35px rgba(0,0,0,0.2)}
+.display{background:#1f2937;color:#fff;padding:18px;border-radius:14px;text-align:right;min-height:85px;margin-bottom:16px}
+.display small{color:#9ca3af;font-size:13px;display:block;min-height:18px}
+.display b{font-size:32px;display:block;word-break:break-all}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{padding:16px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;background:#374151;color:#fff;transition:0.15s}
+button:hover{transform:translateY(-1px);opacity:0.9}
+button.operator{background:#f97316}
+button.equal{background:#6d28d9;grid-column:span 2}
+button.clear{background:#dc2626}
+button.action{background:#059669}
+.history-card{background:#fff;padding:22px;border-radius:22px;box-shadow:0 8px 25px rgba(0,0,0,0.06)}
+.history-card h2{color:#6d28d9;font-size:20px;margin-bottom:5px}
+.history-card p{font-size:13px;color:#64748b;margin-bottom:15px}
+.history-item{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:12px 14px;border-radius:10px;margin-bottom:8px;font-size:14px}
+.history-item b{color:#111827}
+.history-item span{color:#6d28d9;font-weight:bold}
+.empty{text-align:center;color:#94a3b8;padding:30px 0;font-size:14px}
+.top-btns{display:flex;gap:10px;margin-top:15px}
+.top-btns button{font-size:13px;padding:10px;flex:1}
+.clear-history{background:#fee2e2;color:#991b1b}
+.use-btn{background:#ede9fe;color:#5b21b6}
+@media(max-width:750px){.container{grid-template-columns:1fr} body{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Professional Calculator</h1>
+<p>With History & Data Storage | Built by Fatima Sandhu</p>
+</header>
+
+<div class="container">
+<div class="calculator">
+<div class="display">
+<small id="historyDisplay"></small>
+<b id="mainDisplay">0</b>
+</div>
+<div class="buttons">
+<button class="clear" onclick="clearAll()">C</button>
+<button onclick="deleteLast()">DEL</button>
+<button onclick="appendValue('%')">%</button>
+<button class="operator" onclick="appendValue('/')">/</button>
+<button onclick="appendValue('7')">7</button>
+<button onclick="appendValue('8')">8</button>
+<button onclick="appendValue('9')">9</button>
+<button class="operator" onclick="appendValue('*')">x</button>
+<button onclick="appendValue('4')">4</button>
+<button onclick="appendValue('5')">5</button>
+<button onclick="appendValue('6')">6</button>
+<button class="operator" onclick="appendValue('-')">-</button>
+<button onclick="appendValue('1')">1</button>
+<button onclick="appendValue('2')">2</button>
+<button onclick="appendValue('3')">3</button>
+<button class="operator" onclick="appendValue('+')">+</button>
+<button onclick="appendValue('0')">0</button>
+<button onclick="appendValue('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+<div class="top-btns">
+<button class="action" onclick="saveCurrent()">Save Result</button>
+<button class="action" onclick="copyResult()">Copy Result</button>
+</div>
+</div>
+
+<div class="history-card">
+<h2>Calculation History</h2>
+<p>All calculations are saved automatically in your browser. Page refresh will not delete them.</p>
+<div id="historyList"></div>
+<div id="emptyMsg" class="empty">No history yet. Do a calculation first.</div>
+<button class="clear-history" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer" onclick="clearHistory()">Clear All History</button>
+</div>
+</div>
+
+<script>
+let current = "";
+let history = JSON.parse(localStorage.getItem("fatimaCalculatorHistory")) || [];
+
+function updateDisplay(){
+  document.getElementById("mainDisplay").innerText = current || "0";
+}
+
+function appendValue(val){
+  current += val;
+  updateDisplay();
+}
+
+function clearAll(){
+  current = "";
+  document.getElementById("historyDisplay").innerText = "";
+  updateDisplay();
+}
+
+function deleteLast(){
+  current = current.slice(0, -1);
+  updateDisplay();
+}
+
+function calculate(){
+  if(!current) return;
+  try{
+    let result = eval(current);
+    let entry = current + " = " + result;
+    document.getElementById("historyDisplay").innerText = entry;
+    history.unshift({ text: current, result: result });
+    localStorage.setItem("fatimaCalculatorHistory", JSON.stringify(history));
+    current = String(result);
+    updateDisplay();
+    renderHistory();
+  }catch(e){
+    document.getElementById("mainDisplay").innerText = "Error";
+    current = "";
+  }
+}
+
+function renderHistory(){
+  let list = document.getElementById("historyList");
+  list.innerHTML = "";
+  if(history.length === 0){
+    document.getElementById("emptyMsg").style.display = "block";
+    return;
+  }
+  document.getElementById("emptyMsg").style.display = "none";
+  history.slice(0, 20).forEach((item, index) => {
+    list.innerHTML += `<div class="history-item"><b>${item.text}</b><span>= ${item.result}</span><button class="use-btn" style="border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold" onclick="useHistory(${index})">Use</button></div>`;
+  });
+}
+
+function useHistory(index){
+  current = String(history[index].result);
+  updateDisplay();
+}
+
+function clearHistory(){
+  history = [];
+  localStorage.removeItem("fatimaCalculatorHistory");
+  renderHistory();
+}
+
+function saveCurrent(){
+  if(!current) return;
+  alert("Result Saved: " + current);
+}
+
+function copyResult(){
+  navigator.clipboard.writeText(current);
+  alert("Result Copied: " + current);
+}
+
+renderHistory();
+updateDisplay();
+</script>
+</body>
+</html>
