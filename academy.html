@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandhu Academy | Gujranwala</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f8fafc;color:#1e293b}
+header{background:#fff;padding:16px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+header h2{color:#6d28d9}
+header h2 span{color:#f97316}
+nav a{margin:0 12px;text-decoration:none;color:#334155;font-weight:600;font-size:14px}
+.btn{background:#f97316;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
+.hero{background:linear-gradient(135deg,#5b21b6,#7c3aed);color:#fff;padding:70px 8%;text-align:center}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{opacity:.9;max-width:600px;margin:0 auto 25px}
+.hero .btn{background:#fff;color:#6d28d9}
+.container{padding:40px 8%}
+.section-title{font-size:26px;color:#6d28d9;margin-bottom:20px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+.card h3{margin-bottom:8px}
+.card p{font-size:14px;color:#64748b;margin-bottom:12px}
+.price{font-size:20px;font-weight:bold;color:#f97316}
+.teacher{text-align:center}
+.teacher .avatar{width:70px;height:70px;background:#ede9fe;color:#6d28d9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin:0 auto 10px}
+.form-box{max-width:550px;margin:0 auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+input,select{width:100%;padding:12px;margin-bottom:12px;border:1px solid #e2e8f0;border-radius:10px;outline:none}
+input:focus{border-color:#6d28d9}
+.success{background:#dcfce7;color:#166534;padding:14px;border-radius:10px;text-align:center;display:none;margin-top:10px;font-weight:bold}
+footer{background:#111827;color:#fff;text-align:center;padding:25px;margin-top:20px}
+@media(max-width:600px){.hero h1{font-size:30px} nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Sandhu <span>Academy</span></h2>
+<nav><a href="#courses">Courses</a><a href="#teachers">Teachers</a><a href="#admission">Admission</a></nav>
+<a class="btn" href="#admission">Apply Now</a>
+</header>
+
+<div class="hero">
+<h1>Learn. Grow. Succeed. 🎓</h1>
+<p>Gujranwala's Trusted Academy for Matric, FSc, Computer & English. 100% Result Focused Classes by Fatima Sandhu.</p>
+<a class="btn" href="#courses">View Courses ↓</a>
+</div>
+
+<div class="container" id="courses">
+<h2 class="section-title">Our Popular Courses</h2>
+<div class="grid">
+<div class="card"><h3>💻 Computer Course</h3><p>MS Office, HTML, CSS, Python Basics. 3 Months - Practical Classes.</p><div class="price">Rs 3,000 / month</div></div>
+<div class="card"><h3>📚 Matric Science</h3><p>Physics, Chemistry, Bio, Maths. Full Notes + Past Papers Practice.</p><div class="price">Rs 4,000 / month</div></div>
+<div class="card"><h3>🔬 FSc Pre-Medical / Pre-Eng</h3><p>Complete FSc Preparation with Weekly Tests & Entry Test Guidance.</p><div class="price">Rs 5,000 / month</div></div>
+<div class="card"><h3>🗣️ English Speaking</h3><p>Speaking, Grammar & Freelancing English. Confidence Building.</p><div class="price">Rs 2,500 / month</div></div>
+</div>
+</div>
+
+<div class="container" id="teachers" style="background:#fff;border-radius:20px">
+<h2 class="section-title">Our Teachers</h2>
+<div class="grid">
+<div class="card teacher"><div class="avatar">F</div><h3>Fatima Sandhu</h3><p>Computer & IT Expert<br>BS IT, Punjab University</p></div>
+<div class="card teacher"><div class="avatar">A</div><h3>Sir Ahmed</h3><p>Physics & Maths<br>10 Years Experience</p></div>
+<div class="card teacher"><div class="avatar">S</div><h3>Miss Sara</h3><p>English & Urdu<br>IELTS Trainer</p></div>
+</div>
+</div>
+
+<div class="container" id="admission">
+<h2 class="section-title">Admission Form</h2>
+<div class="form-box">
+<input id="sName" placeholder="Student Name">
+<input id="sPhone" placeholder="Phone Number">
+<select id="sCourse"><option>Computer Course</option><option>Matric Science</option><option>FSc Pre-Medical / Pre-Eng</option><option>English Speaking</option></select>
+<button class="btn" style="width:100%" onclick="submitAdmission()">Submit Admission →</button>
+<div id="successMsg" class="success"></div>
+</div>
+</div>
+
+<footer>© 2026 Sandhu Academy, Gujranwala | Made by Fatima Sandhu</footer>
+
+<script>
+function submitAdmission(){
+  let name = document.getElementById("sName").value;
+  let course = document.getElementById("sCourse").value;
+  if(!name){ alert("Pehle naam likho!"); return; }
+  let msg = document.getElementById("successMsg");
+  msg.style.display="block";
+  msg.innerHTML = "✅ Congratulations " + name + "! Aapka admission <b>" + course + "</b> me ho gaya hai. Hum jald call karenge.";
+  document.getElementById("sName").value="";
+}
+</script>
+</body>
+</html>
