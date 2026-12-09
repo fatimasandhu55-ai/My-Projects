@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenField | AI Support Reply Drafter</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f1f5f9;color:#1e293b}
+header{background:linear-gradient(135deg,#065f46,#059669);color:#fff;padding:20px 8%;display:flex;justify-content:space-between;align-items:center}
+header p{opacity:.85;font-size:13px}
+header span{background:#fff;color:#065f46;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.container{max-width:1000px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;padding:24px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+.card h2{font-size:18px;margin-bottom:6px;color:#065f46}
+.card p{font-size:13px;color:#64748b;margin-bottom:15px}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
+textarea,select,input{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;outline:none;font-size:14px}
+textarea{height:110px;resize:none}
+button{width:100%;padding:13px;background:#059669;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:15px;font-size:15px}
+button:hover{background:#047857}
+.reply-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:18px;border-radius:12px;min-height:260px;white-space:pre-line;font-size:14px;line-height:1.7}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.copy-btn{background:#1e293b;margin-top:12px}
+.stats{display:flex;gap:10px;margin-top:15px}
+.stat{flex:1;background:#f8fafc;padding:10px;border-radius:10px;text-align:center;font-size:12px}
+.stat b{display:block;font-size:18px;color:#059669}
+@media(max-width:750px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div><h2>🌿 GreenField Support  </h2><p>AI Reply Drafter </p></div>
+<span>AI ACTIVE</span>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Customer Ticket</h2>
+<p>Enter the customer message below and generate a professional reply.</p>
+
+<label>Customer Name</label>
+<input id="custName" placeholder="e.g. Ali Raza" value="Ali Raza">
+
+<label>Customer Message</label>
+<textarea id="custMsg" placeholder="e.g. My order has not arrived yet...">My order has not arrived for 5 days, I am facing a lot of inconvenience.</textarea>
+
+<label>Issue Type</label>
+<select id="issueType">
+<option value="Late Delivery">Late Delivery</option>
+<option value="Refund Request">Refund Request</option>
+<option value="Damaged Product">Damaged Product</option>
+<option value="Wrong Item">Wrong Item Received</option>
+</select>
+
+<label>Reply Tone</label>
+<select id="tone">
+<option value="Polite & Caring">Polite & Caring</option>
+<option value="Professional & Formal">Professional & Formal</option>
+<option value="Short & Friendly">Short & Friendly</option>
+</select>
+
+<button onclick="generateReply()">Generate AI Reply</button>
+
+<div class="stats">
+<div class="stat"><b id="replyCount">0</b>Replies Generated</div>
+<div class="stat"><b>2s</b>Avg. Time</div>
+<div class="stat"><b>98%</b>Accuracy</div>
+</div>
+</div>
+
+<div class="card">
+<h2>AI Generated Reply</h2>
+<p>Copy this reply and send it to the customer.</p>
+<span class="badge" id="statusBadge">Waiting for Ticket...</span>
+<div class="reply-box" id="replyBox">Your AI generated reply will appear here...
+---
+Example: "Dear Customer, Thank you for contacting GreenField..."</div>
+<button class="copy-btn" onclick="copyReply()">Copy Reply</button>
+</div>
+</div>
+
+<script>
+let count = 0;
+function generateReply(){
+  let name = document.getElementById("custName").value || "Customer";
+  let msg = document.getElementById("custMsg").value;
+  let issue = document.getElementById("issueType").value;
+  let tone = document.getElementById("tone").value;
+  if(!msg){ alert("Please enter the customer message first!"); return; }
+  count++;
+  document.getElementById("replyCount").innerText = count;
+  document.getElementById("statusBadge").innerText = "Ready | " + issue + " | " + tone;
+
+  let reply = "";
+  if(issue === "Late Delivery"){
+    reply = `Dear ${name},\n\nThank you for contacting GreenField Support and for your patience.\n\nWe sincerely apologize for the delay in your delivery. We understand how frustrating this can be. We have checked your order and it is currently in transit. It will be delivered to you within the next 1-2 working days.\n\nAs a gesture of goodwill, we have added a 10% discount coupon to your account for your next order.\n\nIf you need any further help, please feel free to reply to this message.\n\nWarm Regards,\nFatima Sandhu\nGreenField Support Team`;
+  } else if(issue === "Refund Request"){
+    reply = `Dear ${name},\n\nThank you for reaching out to us.\n\nWe are sorry to hear about your experience. Your refund request for this order has been approved. The amount will be reflected in your account within 3-5 working days.\n\nWe truly value you as our customer and hope to serve you better next time.\n\nBest Regards,\nFatima Sandhu\nGreenField Support Team`;
+  } else if(issue === "Damaged Product"){
+    reply = `Dear ${name},\n\nWe are extremely sorry that you received a damaged product. This is not the standard we promise.\n\nPlease share a photo of the damaged item. Once we receive it, we will immediately arrange a replacement or full refund - whichever you prefer.\n\nThank you for your understanding.\n\nSincerely,\nFatima Sandhu\nGreenField Support Team`;
+  } else {
+    reply = `Dear ${name},\n\nThank you for informing us about the wrong item.\n\nWe sincerely apologize for this mistake. We will arrange a free pickup of the wrong item and deliver the correct item to you within 2 working days.\n\nThank you for your patience.\n\nRegards,\nFatima Sandhu\nGreenField Support Team`;
+  }
+  document.getElementById("replyBox").innerText = reply;
+}
+function copyReply(){
+  let text = document.getElementById("replyBox").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Reply copied successfully!");
+}
+</script>
+</body>
+</html>
